@@ -1,0 +1,57 @@
+{
+  "name": "api-response-time-tracker",
+  "version": "1.0.0",
+  "description": "Middleware and utilities for tracking and logging API response times in BFF architecture",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./src": "./src/index.js",
+    "./patterns": "./src/patterns/index.js"
+  },
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:verbose": "jest --verbose",
+    "start": "node examples/services/bff-app.js",
+    "start:dev": "nodemon examples/services/bff-app.js",
+    "example": "node examples/example.js",
+    "example:nested": "node examples/nested-services-example.js",
+    "structure": "node scripts/show-structure.js",
+    "validate": "node scripts/validate-structure.js",
+    "pretest": "node scripts/validate-structure.js"
+  },
+  "keywords": [
+    "response-time",
+    "middleware",
+    "logging",
+    "performance",
+    "bff",
+    "api",
+    "monitoring",
+    "metrics"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "*.js",
+      "patterns/*.js",
+      "!example.js",
+      "!jest.config.js"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.test.js"
+    ]
+  }
+}
