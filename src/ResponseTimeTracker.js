@@ -35,7 +35,11 @@ class ResponseTimeTracker {
         
         if (this.includeDownstreamTimes && req.timings.services) {
           const serviceTimings = Object.entries(req.timings.services)
-            .map(([name, time]) => `${name}=${time.toFixed(2)}ms`)
+            .map(([name, data]) => {
+              const duration = typeof data === 'number' ? data : data.duration_ms;
+              const serviceName = (typeof data === 'object' && data.status === 'error') ? `${name}_error` : name;
+              return `${serviceName}=${duration.toFixed(2)}ms`;
+            })
             .join(', ');
           
           if (serviceTimings) {
@@ -69,14 +73,18 @@ class ResponseTimeTracker {
 
     if (this.includeDownstreamTimes && req.timings.services) {
       logData.serviceTimings = {};
-      for (const [serviceName, time] of Object.entries(req.timings.services)) {
-        logData.serviceTimings[serviceName] = `${time.toFixed(2)}ms`;
+      for (const [serviceName, data] of Object.entries(req.timings.services)) {
+        const duration = typeof data === 'number' ? data : data.duration_ms;
+        logData.serviceTimings[serviceName] = `${duration.toFixed(2)}ms`;
       }
     }
 
     // Calculate total service time
     if (logData.serviceTimings && Object.keys(logData.serviceTimings).length > 0) {
-      const totalServiceTime = Object.values(req.timings.services).reduce((sum, time) => sum + time, 0);
+      const totalServiceTime = Object.values(req.timings.services).reduce((sum, data) => {
+        const duration = typeof data === 'number' ? data : data.duration_ms;
+        return sum + duration;
+      }, 0);
       logData.totalServiceTime = `${totalServiceTime.toFixed(2)}ms`;
     }
 

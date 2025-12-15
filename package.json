@@ -18,7 +18,10 @@
     "example:nested": "node examples/nested-services-example.js",
     "structure": "node scripts/show-structure.js",
     "validate": "node scripts/validate-structure.js",
-    "pretest": "node scripts/validate-structure.js"
+    "pretest": "node scripts/validate-structure.js",
+    "build": "node scripts/build.js",
+    "prebuild": "npm test",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "response-time",
@@ -30,16 +33,35 @@
     "monitoring",
     "metrics"
   ],
-  "author": "",
+  "author": "decodewithraghu",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/decodewithraghu/api-response-time-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/decodewithraghu/api-response-time-tracker/issues"
+  },
+  "homepage": "https://github.com/decodewithraghu/api-response-time-tracker#readme",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "files": [
+    "index.js",
+    "src/",
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
   "dependencies": {
-    "express": "^4.18.2",
-    "axios": "^1.6.2"
+    "axios": "^1.6.2",
+    "express": "^4.18.2"
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
     "supertest": "^6.3.3",
-    "nodemon": "^3.0.2"
+    "terser": "^5.44.1"
   },
   "jest": {
     "testEnvironment": "node",

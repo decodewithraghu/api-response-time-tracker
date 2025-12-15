@@ -10,6 +10,22 @@
 
 A comprehensive Node.js module for tracking and logging API response times in Backend-For-Frontend (BFF) architecture. Track both BFF processing time and downstream service response times with automatic header attachment and structured logging.
 
+## 📦 Installation
+
+```bash
+npm install api-response-time-tracker
+```
+
+**Minified Version Available**: The package includes both source and minified versions (~46% smaller).
+
+```javascript
+// Use regular version (recommended for development)
+const { ResponseTimeTracker } = require('api-response-time-tracker');
+
+// Use minified version (production)
+const { ResponseTimeTracker } = require('api-response-time-tracker/dist');
+```
+
 ## ✨ Features
 
 - ✅ **Express Middleware** - Easy integration with Express applications
@@ -20,6 +36,7 @@ A comprehensive Node.js module for tracking and logging API response times in Ba
 - ✅ **Design Patterns** - Factory, Singleton, Observer, and Strategy patterns
 - ✅ **Complete Tests** - 100% test coverage with Jest
 - ✅ **Zero Dependencies** - Core module has no external dependencies
+- ✅ **Minified Build** - Includes minified version (46% smaller) for production use
 
 ## 🚀 Quick Start
 

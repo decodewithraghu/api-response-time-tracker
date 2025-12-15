@@ -1,0 +1,34 @@
+# Test files
+__tests__/
+coverage/
+*.test.js
+
+# Development files
+examples/
+scripts/
+docs/
+
+# Build artifacts
+node_modules/
+
+# Development configuration
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
