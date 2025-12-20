@@ -10,6 +10,13 @@
 
 A comprehensive Node.js module for tracking and logging API response times in Backend-For-Frontend (BFF) architecture. Track both BFF processing time and downstream service response times with automatic header attachment and structured logging.
 
+## 🆕 Recent Updates
+
+**v1.0.1 (December 20, 2025)**
+- ✅ **Enhanced TimingLogger**: Improved service timing handling to support both numeric values and structured timing objects
+- ✅ **Better Data Flexibility**: TimingLogger now automatically handles both legacy format (numeric) and new format (object with `duration_ms`)
+- ✅ **Bug Fixes**: Fixed import path in example.js for proper module resolution
+
 ## 📦 Installation
 
 ```bash
@@ -231,6 +238,21 @@ See the complete documentation index at [docs/INDEX.md](./docs/INDEX.md)
 ## 📄 License
 
 MIT
+
+## 📝 Changelog
+
+### v1.0.1 (December 20, 2025)
+- Enhanced `TimingLogger` to handle both numeric and object-based service timing data
+- Improved backward compatibility with legacy timing formats
+- Fixed import path in examples/example.js
+
+### v1.0.0
+- Initial release with core functionality
+- ResponseTimeTracker, ServiceTimingTracker, and TimingLogger
+- Design patterns implementation
+- Complete test coverage
+
+For detailed changelog, see [CHANGELOG.md](./CHANGELOG.md)
 
 ## 🤝 Contributing
 
