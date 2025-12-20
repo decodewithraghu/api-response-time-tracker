@@ -4,7 +4,7 @@
  */
 
 const express = require('express');
-const { ResponseTimeTracker, ServiceTimingTracker, TimingLogger } = require('./index');
+const { ResponseTimeTracker, ServiceTimingTracker, TimingLogger } = require('../index');
 
 // ============================================
 // SETUP

@@ -48,8 +48,9 @@ class TimingLogger {
     };
 
     // Add individual service timings
-    for (const [serviceName, time] of Object.entries(serviceTimings)) {
-      logEntry.timings.services[serviceName] = `${time.toFixed(2)}ms`;
+    for (const [serviceName, data] of Object.entries(serviceTimings)) {
+      const duration = typeof data === 'number' ? data : data.duration_ms;
+      logEntry.timings.services[serviceName] = `${duration.toFixed(2)}ms`;
     }
 
     // Log level based on response time
@@ -106,8 +107,9 @@ class TimingLogger {
 
       if (req.timings?.services) {
         logEntry.serviceTimings = {};
-        for (const [serviceName, time] of Object.entries(req.timings.services)) {
-          logEntry.serviceTimings[serviceName] = `${time.toFixed(2)}ms`;
+        for (const [serviceName, data] of Object.entries(req.timings.services)) {
+          const duration = typeof data === 'number' ? data : data.duration_ms;
+          logEntry.serviceTimings[serviceName] = `${duration.toFixed(2)}ms`;
         }
       }
 
